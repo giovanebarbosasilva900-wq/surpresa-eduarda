@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surpresa 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', cursive;
+    background: linear-gradient(135deg, #ffe6eb, #fff);
+    overflow: hidden;
+}
+
+/* Tela inicial */
+#startScreen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    color: #d6336c;
+    font-size: 2em;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d88;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #e6005c;
+}
+
+/* Carrossel */
+#carousel {
+    display: none;
+    height: 100vh;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 20px;
+    transition: opacity 1s ease;
+}
+
+.frase {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: #d6336c;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Setas */
+.arrow {
+    position: absolute;
+    top: 50%;
+    font-size: 2em;
+    color: #d6336c;
+    cursor: pointer;
+    user-select: none;
+}
+
+.left { left: 20px; }
+.right { right: 20px; }
+
+/* Corações */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela inicial -->
+<div id="startScreen">
+    <h1>Tenho uma surpresa para você, Eduarda 💖</h1>
+    <button onclick="start()">Clique para começar</button>
+</div>
+
+<!-- Carrossel -->
+<div id="carousel">
+    <span class="arrow left" onclick="prev()">❮</span>
+    <img id="foto" src="1.jpg">
+    <div class="frase" id="frase"></div>
+    <span class="arrow right" onclick="next()">❯</span>
+</div>
+
+<!-- Música -->
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<script>
+let index = 0;
+
+const imagens = [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg"
+];
+
+const frases = [
+    "Seus detalhes são perfeitos 💕",
+    "Você fica linda de qualquer jeito ✨",
+    "Seu cabelo novo ficou perfeito 💖",
+    "Você é a pessoa mais especial pra mim 🌹",
+    "Cada momento com você é incrível 💫",
+    "Amo o seu sorriso 😍"
+];
+
+function start() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("carousel").style.display = "flex";
+
+    let musica = document.getElementById("musica");
+    musica.volume = 0.2;
+    musica.play();
+
+    showSlide();
+    autoSlide();
+    criarCoracoes();
+}
+
+function showSlide() {
+    document.getElementById("foto").src = imagens[index];
+    document.getElementById("frase").innerText = frases[index];
+}
+
+function next() {
+    index = (index + 1) % imagens.length;
+    showSlide();
+}
+
+function prev() {
+    index = (index - 1 + imagens.length) % imagens.length;
+    showSlide();
+}
+
+function autoSlide() {
+    setInterval(() => {
+        next();
+    }, 4000);
+}
+
+/* Corações animados */
+function criarCoracoes() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
